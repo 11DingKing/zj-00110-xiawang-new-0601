@@ -1,0 +1,27 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "=== 正在执行代码质量检查 ==="
+echo ""
+
+echo "1/2 检查后端代码..."
+cd backend
+if ! npm run lint:staged; then
+  echo ""
+  echo "❌ 后端代码检查未通过，请修复后再提交"
+  exit 1
+fi
+cd ..
+
+echo ""
+echo "2/2 检查前端代码..."
+cd frontend
+if ! npm run lint:staged; then
+  echo ""
+  echo "❌ 前端代码检查未通过，请修复后再提交"
+  exit 1
+fi
+cd ..
+
+echo ""
+echo "✅ 所有代码检查通过！"

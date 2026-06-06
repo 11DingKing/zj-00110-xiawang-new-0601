@@ -1,0 +1,31 @@
+{
+  "name": "yanxue-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "荆楚研学平台 - 前后端工程化根配置",
+  "scripts": {
+    "prepare": "husky install",
+    "lint:backend": "cd backend && npm run lint",
+    "lint:frontend": "cd frontend && npm run lint",
+    "format:backend": "cd backend && npm run format",
+    "format:frontend": "cd frontend && npm run format",
+    "build:backend": "cd backend && npm run build",
+    "build:frontend": "cd frontend && npm run build",
+    "install:all": "npm install && cd backend && npm install && cd ../frontend && npm install",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:build": "docker-compose build"
+  },
+  "devDependencies": {
+    "husky": "^8.0.3",
+    "lint-staged": "^14.0.1"
+  },
+  "lint-staged": {
+    "backend/**/*.{js,json}": [
+      "cd backend && npm run lint:staged"
+    ],
+    "frontend/**/*.{js,vue,json,css}": [
+      "cd frontend && npm run lint:staged"
+    ]
+  }
+}
