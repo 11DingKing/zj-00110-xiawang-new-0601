@@ -1,0 +1,518 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background-color: #f5f7fa;
+  color: #303133;
+}
+
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.login-card {
+  width: 420px;
+  padding: 40px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.login-title {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #303133;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.layout-container {
+  min-height: 100vh;
+}
+
+.layout-header {
+  background: linear-gradient(90deg, #409eff 0%, #667eea 100%);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  color: white;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.layout-main {
+  padding: 24px;
+  background-color: #f5f7fa;
+  min-height: calc(100vh - 60px);
+}
+
+.stats-card {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stats-card .label {
+  color: #909399;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.stats-card .value {
+  font-size: 28px;
+  font-weight: bold;
+  color: #303133;
+}
+
+.stats-card .trend {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #303133;
+}
+
+.route-card {
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s;
+}
+
+.route-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.route-card-header {
+  height: 120px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 16px;
+  text-align: center;
+}
+
+.route-card-body {
+  padding: 16px;
+}
+
+.route-type {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.route-type.cultural {
+  background: #ecf5ff;
+  color: #409eff;
+}
+
+.route-type.red {
+  background: #fef0f0;
+  color: #f56c6c;
+}
+
+.route-type.comprehensive {
+  background: #f0f9eb;
+  color: #67c23a;
+}
+
+.itinerary-timeline {
+  position: relative;
+  padding-left: 30px;
+}
+
+.itinerary-timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e4e7ed;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 16px 0;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 22px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #409eff;
+  border: 2px solid white;
+  box-shadow: 0 0 0 2px #409eff;
+}
+
+.timeline-item.completed::before {
+  background: #67c23a;
+  box-shadow: 0 0 0 2px #67c23a;
+}
+
+.timeline-item.checked_in::before {
+  background: #e6a23c;
+  box-shadow: 0 0 0 2px #e6a23c;
+}
+
+.timeline-item.pending::before {
+  background: #c0c4cc;
+  box-shadow: 0 0 0 2px #c0c4cc;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-pending {
+  background: #fdf6ec;
+  color: #e6a23c;
+}
+
+.status-approved {
+  background: #f0f9eb;
+  color: #67c23a;
+}
+
+.status-rejected {
+  background: #fef0f0;
+  color: #f56c6c;
+}
+
+.status-completed {
+  background: #ecf5ff;
+  color: #409eff;
+}
+
+.status-in_progress {
+  background: #e1f3d8;
+  color: #67c23a;
+}
+
+.status-cancelled {
+  background: #f4f4f5;
+  color: #909399;
+}
+
+.conflict-warning {
+  background: #fdf6ec;
+  border-left: 4px solid #e6a23c;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}
+
+.progress-bar {
+  height: 8px;
+  background: #e4e7ed;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, #67c23a, #409eff);
+  transition: width 0.3s;
+}
+
+.chart-container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.table-container {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.base-type-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+.base-type-museum {
+  background: #ecf5ff;
+  color: #409eff;
+}
+
+.base-type-revolutionary_site {
+  background: #fef0f0;
+  color: #f56c6c;
+}
+
+.base-type-archaeological_site {
+  background: #fdf6ec;
+  color: #e6a23c;
+}
+
+.base-type-cultural_center {
+  background: #f0f9eb;
+  color: #67c23a;
+}
+
+.base-type-other {
+  background: #f4f4f5;
+  color: #909399;
+}
+
+.grade-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+  margin-right: 3px;
+  background: #f4f4f5;
+  color: #606266;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: #909399;
+}
+
+.empty-state .el-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #ebeef5;
+}
+
+.content-card {
+  background: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.conflict-box {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+}
+
+.conflict-box.has-conflict {
+  background: #fef0f0;
+  border: 1px solid #fde2e2;
+}
+
+.conflict-box.no-conflict {
+  background: #f0f9eb;
+  border: 1px solid #e1f3d8;
+}
+
+.route-preview {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.review-point-card {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.essay-form {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.essay-card {
+  background: #f5f7fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border-left: 3px solid #409eff;
+}
+
+.itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.itinerary-card {
+  background: #f5f7fa;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.itinerary-header {
+  background: white;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e4e7ed;
+}
+
+.itinerary-points {
+  padding: 16px 20px;
+}
+
+.point-item {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  background: white;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border-left: 4px solid #c0c4cc;
+}
+
+.point-item.checked_in {
+  border-left-color: #e6a23c;
+}
+
+.point-item.completed {
+  border-left-color: #67c23a;
+}
+
+.point-time {
+  min-width: 80px;
+  text-align: center;
+  padding-top: 4px;
+}
+
+.point-info {
+  flex: 1;
+}
+
+.point-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f4f4f5;
+  color: #909399;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.rank-badge.top {
+  background: linear-gradient(135deg, #ffd700, #ff9800);
+  color: white;
+}
+
+.essay-feature {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px 60px;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+  position: relative;
+}
+
+.essay-quote {
+  font-size: 80px;
+  color: #dcdfe6;
+  font-family: serif;
+  line-height: 1;
+  position: absolute;
+  top: 20px;
+  left: 40px;
+}
+
+.essay-content {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #606266;
+  text-indent: 2em;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.essay-author {
+  text-align: right;
+  color: #909399;
+  font-size: 14px;
+}
